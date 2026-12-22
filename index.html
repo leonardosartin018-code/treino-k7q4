@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#c8102e">
+<title>Treino Corpo + TAF</title>
+<meta name="claude:search" content="App de treino de academia no celular para ganhar massa nos braços, antebraços, ombros e pernas e perder gordura da barriga e do peito, junto com a preparação para um teste físico militar de barra, flexão, abdominal e corrida de 12 minutos. Segue uma fila de 4 treinos de academia que misturam membros superiores e inferiores, mais 2 corridas por semana que se adapta a semanas com muitos ou poucos dias livres, com exercícios alternativos, vídeos do YouTube, cronômetro de descanso com apito, registro de cargas e gráficos de evolução. Visual preto e branco com vermelho e números grandes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,7vw,46px)}h2{font-size:clamp(24px,5vw,32px)}h3{font-size:19px}
+p{margin:.4em 0}
+.band{padding:22px max(16px,5vw,env(safe-area-inset-left,0px));max-width:860px;margin:0 auto}
+header.top{border-top:8px solid var(--red);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.meta{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{font-stretch:125%;font-weight:900;font-size:clamp(64px,19vw,120px);line-height:.85;color:var(--red);letter-spacing:-.02em}
+.num{font-stretch:118%;font-weight:800;font-size:30px;line-height:1}
+.card{border-top:3px solid var(--ink);padding:14px 0 6px}
+.next{background:var(--ink);color:var(--bg);padding:20px 18px;margin:16px 0}
+.next .k{font-size:14px;opacity:.75}
+.next h2{margin:6px 0 4px}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:46px;padding:8px 14px;cursor:pointer;border-radius:0}
+button.p{background:var(--red);border-color:var(--red);color:var(--on)}
+.next button{border-color:var(--bg);background:var(--ink);color:var(--bg)}
+.next button.p{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.ghost{border-color:var(--line)}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 8px;border-radius:0;width:100%}
+textarea{min-height:70px}
+label{font-size:14px;color:var(--mut);display:block}
+.alert{border-left:6px solid var(--red);background:var(--soft);padding:12px 14px;margin:12px 0}
+.ok{border-left-color:var(--ink)}
+ul.plain{list-style:none;padding:0;margin:0}
+.ex{border-top:1px solid var(--line);padding:14px 0}
+.ex.done .exn{text-decoration:line-through;color:var(--mut)}
+.exn{font-weight:800;font-size:18px;font-stretch:110%}
+.rx{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:2px 8px;margin:4px 0}
+.how{font-size:15px;color:var(--mut)}
+.ss{border:2px solid var(--red);padding:0 12px 4px;margin:16px 0}
+.ss>.ex:first-of-type{border-top:0}
+.ssh{background:var(--red);color:#fff;font-weight:800;padding:6px 12px;margin:0 -12px}
+.sets{display:grid;gap:6px;margin-top:8px}
+.set{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.set b{font-size:15px;color:var(--mut)}
+.set.ok input{background:var(--soft)}
+.nodesc{font-weight:700;color:var(--red);margin-top:8px}
+.last{font-size:14px;margin-top:4px}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:end}
+.chk{width:46px;height:46px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;cursor:pointer;background:var(--bg);color:var(--ink);padding:0}
+.chk[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.tabs button{border:0;min-height:58px;font-size:15px;background:var(--bg);color:var(--mut)}
+nav.tabs button[aria-current=page]{color:var(--ink);box-shadow:inset 0 4px 0 var(--red)}
+.timer{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));background:var(--red);color:#fff;display:flex;gap:8px;align-items:center;padding:8px max(16px,5vw);z-index:4;flex-wrap:wrap}
+.timer b{font-size:28px;font-stretch:120%;min-width:3.2ch}
+.timer button{background:transparent;color:#fff;border-color:#fff;min-height:40px;padding:4px 10px}
+.pace{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:0;font-size:15px}
+.pace>div{padding:8px 4px;border-bottom:1px solid var(--line)}
+.pace .h{font-weight:800;color:var(--mut);font-size:13px}
+.bar{height:14px;background:var(--soft);position:relative;margin:4px 0 10px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar i.r{background:var(--red)}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.step b.n{font-stretch:125%;font-weight:900;font-size:26px;color:var(--red);line-height:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+details{border-top:3px solid var(--ink);padding:12px 0}
+summary{font-weight:800;font-size:19px;cursor:pointer;font-stretch:110%;min-height:30px}
+svg text{fill:var(--mut);font:13px Archivo,sans-serif}
+.hide{display:none!important}
+small{color:var(--mut)}
+a.yt{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+a{color:var(--red)}
+@media(prefers-reduced-motion:no-preference){.next,.ex{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div>
+      <h1>Treino Corpo + TAF</h1>
+      <div class="meta" id="hdr">Carregando…</div>
+    </div>
+    <div style="text-align:right">
+      <div class="big" id="dias">–</div>
+      <div class="meta">dias para o TAF</div>
+    </div>
+  </div>
+  <div class="meta" id="sync" style="margin-top:6px"></div>
+</header>
+
+<main>
+<section id="v-hoje" class="band"></section>
+<section id="v-treino" class="band hide"></section>
+<section id="v-plano" class="band hide"></section>
+<section id="v-prog" class="band hide"></section>
+<section id="v-guia" class="band hide"></section>
+</main>
+
+<div class="timer hide" id="timer" role="status" aria-live="polite">
+  <span>Descanso</span><b id="tleft">0:00</b>
+  <button id="t30">+30 s</button><button id="tstop">Parar</button><small id="tmsg" style="color:#fff;width:100%"></small>
+</div>
+
+<nav class="tabs" aria-label="Seções">
+  <button data-v="hoje">Hoje</button>
+  <button data-v="plano">Plano</button>
+  <button data-v="prog">Progresso</button>
+  <button data-v="guia">Guia</button>
+</nav>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ymd(new Date());
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const br=s=>{const d=parse(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const r=x=>Math.max(1,Math.round(x));
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+pad(s%60)};
+
+/* ---------- ponto de partida (TAF de 16/12/2026, informado pelo Leonardo) ---------- */
+const BASE={d:'2026-12-16',barra:8,flex:30,abd:42,m:2160};
+const META={barra:14,flex:45,abd:50,m:2700};
+const ALVO_M=[[4,2300],[8,2450],[12,2600],[16,2700]];
+
+/* ---------- estado ---------- */
+const S={sess:[],taf:[],med:[],cfg:{inicio:'2026-12-17',taf:'2027-04-01',tafOk:false,peso:'97',alts:{}}};
+const PESO0=97,PESO_META=89,KCAL=2500;
+let db=null,tab='hoje',cur=null;
+
+/* ---------- fases ---------- */
+const FASES=['Adaptação','Volume','TAF específico','Polimento'];
+const semana=()=>Math.max(1,Math.floor(diff(S.cfg.inicio,today())/7)+1);
+const fase=()=>{const dl=diff(today(),S.cfg.taf),w=semana();if(dl<=10)return 3;if(w<=4)return 0;if(w<=12)return 1;return 2};
+const melhor=k=>{const v=[BASE,...S.taf].filter(t=>+t[k]>0).sort((a,b)=>a.d<b.d?-1:1);return +(v.length?v[v.length-1][k]:BASE[k])};
+
+/* ---------- ritmos de corrida a partir do último teste de 12 min ---------- */
+function ritmos(){
+  const m=melhor('m'),p=720/(m/1000);
+  return [
+    ['Leve (conversando)',p*1.28,'L'],
+    ['Limiar (forte e constante)',p*1.08,'R'],
+    ['Tiro de 4 min',p*1.00,'T'],
+    ['Tiro de 800 m',p*0.97,'T'],
+    ['Tiro de 400 m',p*0.95,'T'],
+    ['Meta do TAF (2.700 m)',720/2.7,'M'],
+  ].map(([n,s,k])=>({n,s,k,kmh:(3600/s).toFixed(1),t400:mmss(s*0.4),pace:mmss(s)}));
+}
+const rit=n=>ritmos().find(x=>x.n.startsWith(n));
+const rtxt=n=>{const x=rit(n);return `${x.pace}/km · esteira ${x.kmh} km/h · ${x.t400} por 400 m`};
+
+/* ---------- exercícios: plano individualizado pela análise do vídeo de 17/12 ---------- */
+const P=(a,b,c,d)=>f=>[a,b,c,d][f];
+const ABD={id:'abd',n:'Abdominal remador do TAF',alts:['Abdominal com pés presos no espaldar','Abdominal na prancha declinada'],
+  rx:f=>['3 séries de 20 em ritmo constante','4 × 30 s no ritmo máximo, 60 s de descanso','3 × 40 s no ritmo da prova + 1 série de 1 min contando','2 × 20 s rápido'][f],
+  how:'Igual à prova: joelho dobrado, pé preso, braço cruzado no peito, cotovelo encosta na coxa e volta até a escápula tocar o chão. Treinar o próprio exercício do teste é o que mais sobe o número (+50% em 8 semanas num estudo do exército).',u:'reps',mx:'abd'};
+const FLEXFIM={id:'flexfim',n:'Flexão de braço no fim (padrão do TAF)',alts:['Flexão com as mãos no banco','Flexão com joelho apoiado'],
+  rx:(f,b)=>[`2 séries de ${r(b*.5)}`,`2 séries quase no máximo, deixando 2 sobrando`,`2 séries de ${r(b*.7)} no ritmo da prova`,`1 série de ${r(b*.5)}`][f],
+  how:'Corpo reto como uma tábua, peito perto do chão, cotovelo a uns 45° do tronco. Supino sozinho não basta: quem treina a flexão é quem sobe na prova.',u:'reps',mx:'flex'};
+const EX={
+ '1':{n:'Treino A',sub:'Peito de cima, coxa da frente, tríceps',dur:'65–70 min',curto:['incl','hack','lat1','frances','pantlp'],l:[
+  {id:'incl',n:'Supino inclinado com halteres',alts:['Supino inclinado na máquina','Supino inclinado no Smith','Supino inclinado com barra'],
+   rx:P('3×8-10','4×6-10','4×6-8','2×8'),how:'Banco a 30°. É o 1º exercício do dia de propósito: seu peito tem pouco músculo na parte de cima, perto da clavícula, e é essa parte que dá forma ao peito.'},
+  {id:'hack',n:'Hack machine',alts:['Leg press 45°','Agachamento no Smith com calcanhar elevado','Agachamento na máquina (pêndulo)'],
+   rx:P('3×10-12','4×8-12','4×8-10','2×10'),how:'A máquina segura o tronco e o equilíbrio, então dá para descer fundo mesmo com dificuldade no agachamento livre. Desce até a coxa passar da linha do joelho, controlando.'},
+  {id:'puxada',n:'Puxada alta pegada aberta',alts:['Puxada na máquina articulada','Puxada com triângulo','Barra fixa'],
+   rx:P('3×10-12','3×8-12','3×8-10','2×10'),how:'Puxa a barra até o alto do peito, cotovelo apontando para baixo. Costas largas fazem a cintura parecer menor e ajudam na barra.'},
+  {id:'ext',n:'Cadeira extensora',alts:['Leg press com os pés baixos','Hack machine'],
+   rx:P('3×12-15','3×12-15','3×12','2×12'),how:'Desce até o fundo, com o joelho bem dobrado: é aí que a coxa cresce mais (Pedrosa, 2022). Na última série, quando não sair mais completa, faça 5 meias repetições só na parte de baixo.'},
+  {id:'lat1',n:'Elevação lateral com halteres',alts:['Elevação lateral no cabo','Elevação lateral na máquina'],
+   rx:P('3×12-15','4×12-20','3×12-20','2×15'),how:'Seu ombro é estreito para a cintura. A parte lateral do ombro é o que alarga o tronco. Sobe até a altura do ombro, sem balançar. A última série vai até o limite.'},
+  {id:'frances',n:'Tríceps francês na polia, acima da cabeça',alts:['Tríceps francês com halter (2 mãos)','Tríceps testa com barra W'],
+   rx:P('3×10-12','3×10-12','3×8-10','2×10'),how:'De costas para a polia, cotovelo apontado para cima, estica o braço à frente da cabeça. Com o braço acima da cabeça o tríceps cresceu cerca de 40% mais que na polia comum (Maeo, 2023). O tríceps é 2/3 do braço: é ele que falta no seu.'},
+  {id:'pantlp',n:'Panturrilha no leg press',alts:['Panturrilha em pé na máquina','Panturrilha no Smith'],
+   rx:P('3×10-15','4×10-15','4×10-12','2×12'),how:'Sua panturrilha é fina, por isso ela treina 3 vezes por semana. Pausa de 2 s lá embaixo com o calcanhar bem esticado. Quando não sair mais completa, faça meias repetições só embaixo até o limite (Kassiano, 2023).'},
+  FLEXFIM]},
+ '2':{n:'Treino B',sub:'Costas, posterior da coxa, bíceps',dur:'65–70 min',curto:['barra','stiff','scott','martelo','abd'],l:[
+  {id:'barra',n:'Barra fixa (pegada pronada)',alts:['Barra no gráviton (assistida)','Barra com elástico','Puxada alta pegada aberta'],
+   rx:(f,b)=>[`4 séries de ${r(b*.5)} · descanso 2 min`,`4 séries de ${r(b*.6)} + 1 série final no máximo`,`5 séries de ${r(b*.7)}`,`3 séries de ${r(b*.5)}, sem cansar`][f],
+   how:'Peito em direção à barra, desce até esticar o braço. Deixe 1 ou 2 repetições sobrando. Cada quilo perdido também facilita a barra.',u:'reps',mx:'barra'},
+  {id:'stiff',n:'Stiff com barra',alts:['Stiff com halteres','Stiff no Smith'],
+   rx:P('3×10','3×8-10','3×8','2×8'),how:'Joelho levemente dobrado, empurra o quadril para trás com a barra rente à perna, até sentir puxar atrás da coxa.'},
+  {id:'rembaixa',n:'Remada baixa com triângulo',alts:['Remada na máquina articulada','Remada cavalinho'],
+   rx:P('3×10-12','3×8-12','3×8-10','2×10'),how:'Peito para fora, puxa até a barriga.'},
+  {id:'flexsent',n:'Mesa flexora sentada',alts:['Mesa flexora deitada','Flexora em pé (uma perna)'],
+   rx:P('3×10-12','3×10-12','3×10','2×10'),how:'Sentado, a parte de trás da coxa fica mais esticada que deitado. Nos estudos, sentado cresceu mais.'},
+  {id:'scott',n:'Rosca scott',alts:['Rosca scott na máquina','Rosca scott com halter, um braço','Rosca direta com barra W'],
+   rx:P('3×10-12','3×8-12','3×8-10','2×10'),how:'Desce devagar até quase esticar o braço. A parte de baixo da rosca é a que mais faz o bíceps crescer.'},
+  {id:'martelo',n:'Rosca martelo',alts:['Rosca martelo na corda','Rosca martelo cruzada'],
+   rx:P('3×10-12','3×10-12','3×10','2×10'),how:'Trabalha o braquial (que empurra o bíceps para cima e engrossa o braço) e o antebraço.'},
+  {id:'pantpe',n:'Panturrilha em pé na máquina',alts:['Panturrilha no Smith','Panturrilha no leg press'],
+   rx:P('3×10-15','3×10-15','3×10-12','2×12'),how:'Pausa de 2 s lá embaixo. No fim, meias repetições só embaixo, até o limite.'},
+  {id:'punho',n:'Rosca de punho + extensão de punho',alts:['Rosca de punho na polia','Rosca de punho com barra atrás do corpo'],
+   rx:P('2×15-20 de cada','2×15-20 de cada','2×15 de cada','1×15 de cada'),how:'Antebraço apoiado no banco, só o punho mexe, amplitude toda. Seu antebraço e punho são finos: precisam de trabalho direto.'},
+  ABD]},
+ '3':{n:'Treino C',sub:'Ombro, glúteo e perna unilateral, tríceps',dur:'65–70 min',curto:['desenv','lp','bulg','corda','pantsent'],l:[
+  {id:'desenv',n:'Desenvolvimento na máquina',alts:['Desenvolvimento com halteres sentado','Desenvolvimento no Smith'],
+   rx:P('3×8-10','3×8-10','3×8','2×8'),how:'Empurra até quase esticar, desce até a mão na altura da orelha.'},
+  {id:'lp',n:'Leg press 45°',alts:['Hack machine','Leg press horizontal'],
+   rx:P('3×10-12','3×10-15','3×10-12','2×10'),how:'Pés no meio da plataforma. Desce até o joelho passar de 90°, sem tirar o quadril do banco.'},
+  {id:'supret',n:'Supino reto na máquina',alts:['Supino reto com halteres','Supino reto com barra','Voador (peck deck)'],
+   rx:P('3×10','3×8-12','3×8-10','2×8'),how:'Segunda vez do peito na semana. Desce sentindo alongar o peito.'},
+  {id:'bulg',n:'Búlgaro no Smith',alts:['Avanço para trás no Smith','Leg press com uma perna','Subida no banco com halteres'],
+   rx:P('3×8 cada perna, só a barra do Smith','3×8-10 cada perna, com carga','3×8 cada perna, com carga','2×8 cada perna'),
+   how:'O Smith guia a barra, então você não precisa se equilibrar: só desce e sobe. É o caminho para resolver sua dificuldade no avanço sem depender de equilíbrio. Joelho da frente na direção do pé.'},
+  {id:'lat2',n:'Elevação lateral no cabo',alts:['Elevação lateral com halteres','Elevação lateral na máquina'],
+   rx:P('3×12-15','4×12-20','3×12-20','2×15'),how:'Segunda vez do ombro lateral na semana. O cabo mantém o ombro tenso desde embaixo. A última série vai até o limite.'},
+  {id:'corda',n:'Tríceps na corda',alts:['Tríceps na polia com barra','Tríceps na máquina','Paralelas no gráviton'],
+   rx:P('3×12','3×10-15','3×10-12','2×12'),how:'Cotovelo colado no corpo, abre a corda embaixo. A última série vai até o limite.'},
+  {id:'pantsent',n:'Panturrilha sentado',alts:['Panturrilha no leg press','Panturrilha em pé na máquina'],
+   rx:P('4×12-20','4×12-20','4×12-15','2×15'),how:'Pausa de 2 s lá embaixo. No fim, meias repetições só embaixo, até o limite.'},
+  FLEXFIM]},
+ '4':{n:'Treino D',sub:'Costas largas, coxa, bíceps, antebraço',dur:'65–70 min',curto:['chin','smith','rosinc','francesh','abd'],l:[
+  {id:'chin',n:'Barra supinada (chin-up)',alts:['Puxada alta pegada supinada','Barra supinada no gráviton','Barra com elástico'],
+   rx:(f,b)=>[`4 séries de ${r(b*.5)}`,`4 séries de ${r(b*.6)}`,`4 séries de ${r(b*.35)} com 5 kg (cinto ou halter preso no pé)`,`2 séries de ${r(b*.5)}`][f],
+   how:'Palma virada para você: puxa costas e bíceps juntos. Desce controlando.',u:'reps',mx:'barra'},
+  {id:'smith',n:'Agachamento no Smith com calcanhar elevado',alts:['Hack machine','Leg press 45°','Agachamento na máquina (pêndulo)'],
+   rx:P('3×10','3×8-10','3×8','2×8'),how:'Calcanhar em cima de uma anilha de 5 kg e pés um pouco à frente da barra. O Smith guia o movimento e o calcanhar elevado compensa o tornozelo duro. Desce até onde a coluna fica reta.'},
+  {id:'remuni',n:'Remada unilateral com halter',alts:['Remada na máquina (um braço)','Remada cavalinho'],
+   rx:P('3×10','3×8-12','3×8-10','2×10'),how:'Puxa o cotovelo em direção ao bolso.'},
+  {id:'pelvica',n:'Elevação pélvica na máquina',alts:['Elevação pélvica com barra','Glúteo na polia (coice)'],
+   rx:P('3×10-12','3×8-12','3×8-10','2×10'),how:'Sobe o quadril e segura 1 s lá em cima. Glúteo forte dá força na passada da corrida.'},
+  {id:'rosinc',n:'Rosca inclinada com halteres',alts:['Rosca no cabo de costas para a polia','Rosca alternada em pé'],
+   rx:P('3×10-12','3×10-12','3×8-10','2×10'),how:'Banco a 45-60°, braço pendurado para trás. O bíceps trabalha esticado, que é onde mais cresce.'},
+  {id:'francesh',n:'Tríceps francês com halter',alts:['Tríceps francês na polia, acima da cabeça','Tríceps testa com barra W'],
+   rx:P('3×10-12','3×10-12','3×8-10','2×10'),how:'Sentado, halter seguro com as duas mãos atrás da cabeça. Segunda vez do tríceps esticado na semana.'},
+  {id:'rosinv',n:'Rosca inversa (palma para baixo)',alts:['Rosca inversa na polia','Rosca Zottman'],
+   rx:P('2×12-15','2×12-15','3×12','1×15'),how:'Trabalha o músculo de cima do antebraço (braquiorradial). Ele só mexe com o cotovelo, não com o punho, por isso precisa deste exercício.'},
+  ABD]}
+};
+// Versão curta com super série: [a,b] = faz a, emenda b sem descanso, depois descansa.
+// Nunca em barra, flexão, abdominal do TAF nem nos pesados (supino, hack, Smith, leg press, stiff, búlgaro).
+const SS={
+ '1':['incl','hack',['lat1','frances'],['ext','pantlp']],
+ '2':['barra','stiff',['scott','pantpe'],['martelo','punho'],'abd'],
+ '3':['desenv','lp','bulg',['lat2','corda'],'pantsent'],
+ '4':['chin','smith',['rosinc','francesh'],'rosinv','abd']
+};
+const SSC={
+ '1':['incl','hack','puxada',['lat1','frances'],['ext','pantlp'],'flexfim'],
+ '2':['barra','stiff','rembaixa','flexsent',['scott','pantpe'],['martelo','punho'],'abd'],
+ '3':['desenv','lp','supret','bulg',['lat2','corda'],'pantsent','flexfim'],
+ '4':['chin','smith','remuni','pelvica',['rosinc','francesh'],'rosinv','abd']
+};
+const PESADO=['incl','hack','barra','stiff','chin','smith','lp','bulg','desenv'];
+function nSer(txt){const m=String(txt).replace(/<[^>]+>/g,'').match(/(\d+)\s*(?:×|x|séries)/);const n=m?+m[1]:3;return Math.min(Math.max(n,1),8)}
+const nomeEx=e=>{const a=S.cfg.alts[e.id]|0;return a?e.alts[a-1]:e.n};
+const RUN={
+ T:{n:'Corrida: tiros',sub:'Intervalado: o que mais tira gordura da barriga e sobe o fôlego',dur:'30–40 min',
+   rx:f=>[`Aquecer 10 min leve + 4 acelerações de 15 s.<br><b>6 × 400 m</b> no ritmo Tiro de 400 m (${rtxt('Tiro de 400')}).<br>Entre eles: 2 min trotando ou caminhando. Soltar 5 min.`,
+     `Aquecer 10 min leve.<br><b>4 × 4 min</b> no ritmo Tiro de 4 min (${rtxt('Tiro de 4')}). Forte: só sai 2 ou 3 palavras.<br>Entre eles: 3 min trotando. Soltar 5 min.`,
+     `Aquecer 10 min leve.<br><b>5 × 800 m</b> no ritmo Tiro de 800 m (${rtxt('Tiro de 800')}).<br>Entre eles: 2 min trotando. Soltar 5 min.`,
+     `Aquecer 10 min.<br><b>4 × 400 m</b> no ritmo Tiro de 400 m (${rtxt('Tiro de 400')}), 2 min trotando. Pernas leves para a prova.`][f]},
+ L:{n:'Corrida: leve',sub:'Base de fôlego e gasto de calorias',dur:'25–40 min',
+   rx:f=>[`<b>25 min</b> leve (${rtxt('Leve')}). Faltou fôlego? 4 min correndo e 1 min caminhando.`,
+     `<b>30–35 min</b> leve (${rtxt('Leve')}) + 4 acelerações de 20 s no final.`,
+     `<b>35–40 min</b> leve (${rtxt('Leve')}) + 6 acelerações de 20 s.`,
+     `<b>20 min</b> bem leve. Só para soltar.`][f]},
+ R:{n:'Corrida: ritmo',sub:'Aprender a sustentar o passo da prova',dur:'30–40 min',
+   rx:f=>[`Aquecer 10 min.<br><b>3 × 6 min</b> no ritmo Limiar (${rtxt('Limiar')}), 2 min trotando. Soltar 5 min.`,
+     `Aquecer 10 min.<br><b>2 × 12 min</b> no ritmo Limiar (${rtxt('Limiar')}), 3 min trotando. Soltar 5 min.`,
+     `Aquecer 10 min.<br><b>3 × 1.000 m</b> no ritmo da meta (${rtxt('Meta')}), 2:30 trotando.`,
+     `Aquecer 10 min.<br><b>1 × 6 min</b> no ritmo da meta (${rtxt('Meta')}). Só isso.`][f]},
+ S:{n:'Simulado do TAF',sub:'Semana de teste: mede a evolução',dur:'60 min',
+   rx:()=>`Na ordem da prova, com 5 a 10 min entre uma e outra:<br><b>1.</b> Barra (máximo)<br><b>2.</b> Flexão (máximo)<br><b>3.</b> Abdominal remador (1 min)<br><b>4.</b> Corrida de 12 min: comece no ritmo de ${rit('Limiar').pace}/km e acelere nos 3 últimos minutos.<br>Anote tudo na aba Progresso.`}
+};
+const FILA=['1','2','3','4'];
+const CORR=['T','L','T','R'];
+const DURO=['1','2','3','4','T','R','S'];
+const PERNA=['1','4'];
+
+const YTQ={'Abdominal remador do TAF':'abdominal remador TAF militar execução','Flexão de braço no fim (padrão do TAF)':'flexão de braço TAF execução correta'};
+const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(YTQ[n]||(String(n).replace(/\(.*?\)/g,'').replace(/[:,].*$/,'').trim()+' execução correta'));
+
+/* ---------- dados: db da página, ou guardado só neste aparelho ---------- */
+const LS='treino-corpo-v1';
+const lsLoad=()=>{try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x){S.sess=x.sess||[];S.taf=x.taf||[];S.med=x.med||[];Object.assign(S.cfg,x.cfg||{})}}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const novoId=()=>today()+'-'+Date.now().toString(36);
+async function add(col,obj){
+  obj.id=obj.id||novoId();obj.ts=Date.now();
+  const arr=col==='sessoes'?S.sess:col==='taf'?S.taf:S.med;
+  arr.push(obj);lsSave();render();
+  if(db){try{const{id,...data}=obj;await db.collection(col).doc(id).set(data)}catch(e){aviso(e)}}
+}
+async function remove(col,id){
+  const k=col==='sessoes'?'sess':col==='taf'?'taf':'med';
+  S[k]=S[k].filter(x=>x.id!==id);lsSave();render();
+  if(db){try{await db.collection(col).doc(id).delete()}catch(e){aviso(e)}}
+}
+let cfgBusy=false,cfgAgain=false;
+async function saveCfg(){
+  lsSave();if(!db)return;
+  if(cfgBusy){cfgAgain=true;return}
+  cfgBusy=true;
+  try{await db.doc('cfg/geral').set({...S.cfg})}catch(e){aviso(e)}
+  cfgBusy=false;if(cfgAgain){cfgAgain=false;saveCfg()}
+}
+function aviso(e){$('sync').textContent=e&&e.code==='quota_exceeded'?'O espaço de dados acabou. Apague registros antigos.':'Não deu para salvar na nuvem agora; ficou salvo neste aparelho.'}
+
+/* ---------- lógica: fila de musculação + 2 corridas por semana ---------- */
+const semanaDe=d=>Math.max(1,Math.floor(diff(S.cfg.inicio,d)/7)+1);
+function proximo(){
+  const feitos=S.sess.filter(s=>FILA.includes(s.t)).length;
+  return FILA[feitos%FILA.length];
+}
+function proxCorrida(){
+  const w=semana();
+  if(w%4===0&&w<=16&&!S.sess.some(s=>s.t==='S'&&semanaDe(s.d)===w))return 'S';
+  const n=S.sess.filter(s=>['T','L','R'].includes(s.t)).length;
+  return CORR[n%CORR.length];
+}
+const ult7=ts=>S.sess.filter(s=>ts.includes(s.t)&&!s.pulado&&diff(s.d,today())<7&&diff(s.d,today())>=0).length;
+function recuperacao(){
+  const hoje=today();
+  const duros=[...new Set(S.sess.filter(s=>DURO.includes(s.t)&&!s.pulado).map(s=>s.d))].sort();
+  if(duros.includes(hoje))return{tipo:'feito',txt:'Treino de hoje feito. Agora é comer proteína e dormir bem. '};
+  let seg=0;for(let i=1;i<=4;i++){const d=new Date();d.setDate(d.getDate()-i);if(duros.includes(ymd(d)))seg++;else break}
+  if(seg>=3)return{tipo:'desc',txt:`Você treinou ${seg} dias seguidos. Hoje é dia de descanso. Se quiser, uma caminhada leve. O músculo cresce no descanso.`};
+  const ult=duros[duros.length-1];
+  if(ult){const g=diff(ult,hoje);if(g>=5)return{tipo:'volta',txt:`Foram ${g} dias sem treinar. Continue a fila de onde parou, sem dobrar treino para compensar. Hoje, faça 1 série a menos em cada exercício.`}}
+  return null;
+}
+
+/* ---------- telas ---------- */
+function hdr(){
+  const dl=diff(today(),S.cfg.taf),f=fase();
+  $('dias').textContent=dl>=0?dl:'0';
+  $('hdr').textContent=`Semana ${semana()} · fase ${FASES[f]} · TAF ${S.cfg.tafOk?br(S.cfg.taf):'em abril, data a confirmar'}`;
+}
+
+function vHoje(){
+  const t=proximo(),f=fase(),rec=recuperacao(),c=proxCorrida();
+  const info=EX[t],R=RUN[c];
+    const b=melhor('barra'),fl=melhor('flex');
+  const mus=ult7(FILA),cor=ult7(['T','L','R','S']);
+  const dica=cor>=2?'As 2 corridas da semana estão feitas. Num dia com energia, pode fazer uma leve extra na esteira.'
+    :PERNA.includes(t)?'O treino de hoje pesa na coxa da frente: faça os tiros em outro dia. A corrida leve pode vir depois do treino, na esteira.'
+    :'Pode fazer depois do treino de hoje, na esteira (20 a 30 min), ou num dia separado. Nunca antes do treino.';
+  return `
+  ${rec?`<div class="alert ${rec.tipo==='feito'?'ok':''}">${esc(rec.txt)}</div>`:''}
+  <div class="next">
+    <div class="k">Próximo treino de academia</div>
+    <h2>${info.n}: ${info.sub}</h2>
+    <div>${info.dur} · ${info.l.length} exercícios</div>
+    <div class="row" style="margin-top:14px">
+      <button class="p" data-start="${t}" data-v2="c">Começar completo</button>
+      <button data-start="${t}" data-v2="k">Versão curta · 35 min</button>
+      <button data-skip="${t}">Pular este</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3>Corrida da semana: ${cor} de 2</h3><small>próxima: ${R.n.replace('Corrida: ','')}</small></div>
+    <p class="meta">${dica}</p>
+    <div class="row"><button class="${cor>=2?'':'p'}" data-start="${c}" data-v2="c">Começar ${R.n.toLowerCase()}</button><button data-skip="${c}">Pular</button></div>
+  </div>
+  <div class="grid2" style="margin-top:6px">
+    <div class="card"><div class="num">${mus}</div><div class="meta">treinos de academia nos últimos 7 dias · ideal 4</div></div>
+    <div class="card"><div class="num">${melhor('m').toLocaleString('pt-BR')} m</div><div class="meta">último teste de 12 min · meta 2.700 m</div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Opcional: barra no plantão do Bombeiro</h3>
+    <p>Quando o serviço estiver tranquilo e tiver barra por perto: <b>1 série de ${r(b*.4)} barras a cada 1 ou 2 horas</b>, de 5 a 8 séries no plantão. Faça o mesmo com <b>${r(fl*.4)} flexões</b>. Nunca chegue ao limite: o objetivo é praticar o movimento muitas vezes. Pare 2 dias antes de um teste.</p>
+    <p class="meta">Plantão calmo e academia do quartel livre? Faça a versão curta do próximo treino.</p>
+  </div>`;
+}
+
+
+function exItem(e,f,t,prox){
+  const alt=S.cfg.alts[e.id]|0,nome=alt?e.alts[alt-1]:e.n;
+  const v=(cur.vals[e.id]||{});
+  const mx=e.mx?melhor(e.mx):0;
+  const ult=ultimo(e.id);
+  const sets=v.sets||[],nS=v.n||Math.max(nSer(e.rx(f,mx)),sets.length);
+  return `<div class="ex ${v.ok?'done':''}" id="ex-${e.id}">
+    <div class="exn">${esc(nome)}</div>
+    <span class="rx">${e.rx(f,mx)}</span>
+    <div class="how">${e.how}</div>
+    <a class="yt" href="${yt(nome)}" target="_blank" rel="noopener">Ver como faz no YouTube ›</a>
+    ${ult?`<div class="last">Última vez: <b>${esc(ult)}</b>. Fechou todas as séries no topo das repetições? Suba 1 a 2 kg.</div>`:''}
+    <label for="alt-${e.id}" style="margin-top:8px">Aparelho ocupado ou não tem?</label>
+    <select id="alt-${e.id}" data-alt="${e.id}">
+      <option value="0"${alt===0?' selected':''}>${esc(e.n)}</option>
+      ${e.alts.map((a,i)=>`<option value="${i+1}"${alt===i+1?' selected':''}>Trocar por: ${esc(a)}</option>`).join('')}
+    </select>
+    <div class="sets">
+      ${Array.from({length:nS},(_,i)=>{const x=sets[i]||{};return `<div class="set ${x.ok?'ok':''}"><b>${i+1}ª</b>
+        <input aria-label="Série ${i+1}: ${e.u==='reps'?'peso extra':'carga'} em kg" placeholder="${e.u==='reps'?'+kg':'kg'}" inputmode="decimal" data-sf="kg" data-e="${e.id}" data-i="${i}" value="${esc(x.kg||'')}">
+        <input aria-label="Série ${i+1}: repetições" placeholder="reps" inputmode="numeric" data-sf="reps" data-e="${e.id}" data-i="${i}" value="${esc(x.reps||'')}">
+        <button class="chk" data-set="${e.id}" data-i="${i}" data-pr="${prox?1:0}" aria-pressed="${!!x.ok}" aria-label="Série ${i+1} feita${prox?'':' e começar descanso'}">✓</button></div>`}).join('')}
+      <div class="row"><button class="ghost" data-mais="${e.id}">+ série</button>${nS>1?`<button class="ghost" data-menos="${e.id}">− série</button>`:''}</div>
+    </div>
+    ${prox?`<div class="nodesc">Sem descanso: vai direto para ${esc(prox)}.</div>`:`<div class="row" style="margin-top:8px"><span class="meta">Ao marcar ✓ numa série o descanso começa sozinho. Trocar:</span><button class="ghost" data-rest="60">60 s</button><button class="ghost" data-rest="90">90 s</button><button class="ghost" data-rest="120">2 min</button></div>`}
+  </div>`;
+}
+function ultimo(id){
+  const s=[...S.sess].filter(x=>x.items).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  for(const x of s){const it=x.items.find(i=>i.id===id&&(i.kg||i.reps));if(it)return `${it.kg?it.kg+' kg · ':''}${it.reps||''} (${br(x.d)})`}
+  return '';
+}
+
+function vTreino(){
+  if(!cur)return '<p>Nenhum treino aberto.</p>';
+  const f=fase(),t=cur.t;
+  if(EX[t]){
+    const ss=cur.ss===true,MAP=cur.v==='k'?SS:SSC,byId=id=>EX[t].l.find(e=>e.id===id);
+    const lst=cur.v==='k'?EX[t].l.filter(e=>EX[t].curto.includes(e.id)):EX[t].l;
+    let nss=0;
+    const corpo=ss?MAP[t].map(x=>{if(!Array.isArray(x))return exItem(byId(x),f,t);const a=byId(x[0]),b=byId(x[1]);nss++;
+      return `<div class="ss"><div class="ssh">Bi-série ${nss}: ${esc(nomeEx(a))} + ${esc(nomeEx(b))}</div>${exItem(a,f,t,nomeEx(b))}${exItem(b,f,t)}<p class="meta">Faz 1 série de cada, um seguido do outro, e só então descansa 90 s. Repete até fechar as séries.</p></div>`}).join(''):lst.map(e=>exItem(e,f,t)).join('');
+    const tog=true?`<div class="row" style="margin:10px 0"><button id="sstog">${ss?'Bi-série ligada · tocar para treino normal':'Treino normal · tocar para ligar bi-série'}</button></div>`:'';
+    return `<div class="row" style="justify-content:space-between"><h2>${EX[t].n} · ${EX[t].sub}</h2></div>
+    <div class="alert ok"><b>Descanso com apito:</b> toque em 60 s, 90 s ou 2 min depois de cada série. Dá para bloquear o celular que ele apita no fim (bipes nos últimos 3 s). Volume de mídia ligado.
+      <div class="row" style="margin-top:8px"><button id="tsom">Testar o som (5 s)</button><button id="wl">Manter tela ligada</button></div></div>
+    ${tog}
+    <p class="meta">${cur.v==='k'?'Versão curta.':'Versão completa.'} ${ss?'Com bi-série: mesmo resultado em menos tempo. Barra, flexão, abdominal e os pesados continuam com série normal.':''} Aquecimento: 5 min de bicicleta ou trote + 1 série leve do 1º exercício. Descanso entre séries: 90 s (2 min nos pesados). Pesados: pare com 1 ou 2 repetições sobrando. Última série de braço, ombro, panturrilha e máquina: até o limite.</p>
+    ${corpo}
+    ${fim()}`;
+  }
+  const R=RUN[t];
+  return `<h2>${R.n}</h2><p class="meta">${R.sub}</p>
+  <div class="card"><p>${R.rx(f)}</p><p class="meta">Na esteira, use 1% de inclinação. Na rua, se tiver relógio, siga o ritmo por km.</p></div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label for="r-km">Distância total (km)</label><input id="r-km" inputmode="decimal" value="${esc(cur.km||'')}"></div>
+    <div><label for="r-min">Tempo total (min)</label><input id="r-min" inputmode="numeric" value="${esc(cur.min||'')}"></div>
+  </div>
+  ${fim()}`;
+}
+const fim=()=>`<div style="margin-top:16px"><label for="nota">Como foi? (cansaço, dor, sono)</label><textarea id="nota">${esc(cur.nota||'')}</textarea></div>
+  <div class="row" style="margin-top:12px"><button class="p" id="concluir">Concluir e salvar</button><button id="cancelar">Sair sem salvar</button></div>`;
+
+function vPlano(){
+  const f=fase();
+  const sets=[['Costas',17],['Coxa da frente',16],['Panturrilha',11],['Antebraço',9],['Tríceps (direto)',9],['Bíceps (direto)',9],['Posterior da coxa e glúteo',9],['Ombro (lateral + desenvolvimento)',10],['Peito (foco em cima) + flexão',7]];
+  return `<h2>Como funciona</h2>
+  <p>Tudo na academia, em <b>4 treinos que misturam superior e inferior</b>: todo dia tem braço ou tronco e também perna. Cada vez que você vai à academia, faz o próximo da fila. Com 4 idas na semana, cada músculo treina 2 vezes, e a panturrilha 3. Semana apertada? A fila só anda mais devagar; nada se perde.</p>
+  ${FILA.map(k=>{const x=EX[k];return `<div class="step"><b class="n">${x.n.slice(-1)}</b><div><b>${x.sub}</b><br><small>${x.dur} · versão curta de 35 min · bi-série opcional</small><br><span class="how">${x.l.map(e=>e.n.replace(/\s*\(.*?\)/,'')).join(' · ')}</span></div></div>`}).join('')}
+  <p style="margin-top:12px"><b>Corrida: 2 por semana, fora da fila.</b> Uma de tiros (a que mais tira gordura da barriga e sobe o fôlego) e outra leve ou de ritmo. Pode ser na esteira, depois do treino ou num dia separado. Os tiros não vêm depois do Treino A nem do D, que pesam na coxa. Nas semanas 4, 8, 12 e 16 entra o <b>Simulado do TAF</b>.</p>
+
+  <h2 style="margin-top:26px">Séries por semana (com os 4 treinos)</h2>
+  <p class="meta">Prioridade: braço, antebraço, ombro e perna.</p>
+  ${sets.map(([n,v])=>`<div class="row" style="justify-content:space-between"><span>${n}</span><b>${v}</b></div><div class="bar"><i class="${v>=10?'r':''}" style="width:${v/16*100}%"></i></div>`).join('')}
+
+  <h2 style="margin-top:26px">Como fazer cada série</h2>
+  <div class="step"><b class="n">1-2</b><div><b>repetições sobrando</b> nos exercícios pesados (supino, agachamento, barra, stiff). Parar perto do limite faz crescer; ir até o limite nesses só aumenta o risco.</div></div>
+  <div class="step"><b class="n">0</b><div><b>repetições sobrando na última série</b> dos exercícios de braço, ombro, panturrilha e máquinas. Ali pode ir até o limite.</div></div>
+  <div class="step"><b class="n">SS</b><div><b>Bi-série você escolhe.</b> Todo treino começa normal; dentro dele, um botão liga a bi-série: 2 exercícios pequenos de músculos diferentes (ex.: elevação lateral + tríceps), um seguido do outro. Nos estudos dá o mesmo resultado em até metade do tempo, mas cansa mais. Barra, flexão, abdominal e os pesados ficam de fora.</div></div>
+  <div class="step"><b class="n">+1</b><div><b>kg quando fechar todas as séries no topo das repetições.</b> Ex.: 3×10-12 e você fez 12, 12, 12: sobe a carga. O app mostra a última vez de cada exercício.</div></div>
+
+  <h2 style="margin-top:26px">Regras de descanso</h2>
+  <div class="step"><b class="n">3</b><div><b>dias seguidos de treino, no máximo.</b> No 4º dia o app manda descansar. Quando não dá para treinar, a fila espera.</div></div>
+  <div class="step"><b class="n">1</b><div><b>dia de descanso por semana, no mínimo.</b> Plantão de 24h sem treino conta como descanso.</div></div>
+  <div class="step"><b class="n">0</b><div><b>tiros ou treino de perna depois de noite sem dormir.</b> Saiu do SAMU noturno sem dormir? Descanse ou faça só a corrida leve.</div></div>
+
+  <h2 style="margin-top:26px">As 4 fases até abril</h2>
+  ${[['Adaptação','sem. 1–4','3 séries de tudo, aprendendo a técnica e a carga certa.'],['Volume','sem. 5–12','Séries completas e carga subindo. É a fase que mais muda o corpo.'],['TAF específico','sem. 13 até 10 dias antes','Menos volume de perna para a corrida render; barra com peso e flexão no ritmo da prova.'],['Polimento','últimos 10 dias','Metade das séries, pernas leves, chegar inteiro.']].map((x,i)=>`<div class="step"><b class="n" style="color:${i===f?'var(--red)':'var(--mut)'}">${i+1}</b><div><b>${x[0]}</b> · ${x[1]}${i===f?' · <b style="color:var(--red)">você está aqui</b>':''}<br><span class="how">${x[2]}</span></div></div>`).join('')}
+
+  <h2 style="margin-top:26px">Seus ritmos de corrida</h2>
+  <p class="meta">Calculados a partir do último teste de 12 min (${melhor('m').toLocaleString('pt-BR')} m). Atualizam sozinhos quando você registra um simulado novo.</p>
+  <div class="pace"><div class="h">Ritmo</div><div class="h">por km</div><div class="h">esteira</div><div class="h">400 m</div>
+  ${ritmos().map(x=>`<div${x.k==='M'?' style="color:var(--red);font-weight:800"':''}>${x.n}</div><div>${x.pace}</div><div>${x.kmh} km/h</div><div>${x.t400}</div>`).join('')}</div>
+
+  <h2 style="margin-top:26px">Ajustes</h2>
+  <div class="grid2">
+    <div><label for="c-taf">Data do TAF</label><input type="date" id="c-taf" value="${esc(S.cfg.taf)}"></div>
+    <div><label for="c-ini">Início do plano</label><input type="date" id="c-ini" value="${esc(S.cfg.inicio)}"></div>
+    <div><label for="c-peso">Seu peso (kg)</label><input id="c-peso" inputmode="decimal" value="${esc(S.cfg.peso)}"></div>
+    <div style="align-self:end"><label style="display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink)"><input type="checkbox" id="c-ok" style="width:24px;min-height:24px" ${S.cfg.tafOk?'checked':''}> Data do TAF confirmada</label></div>
+  </div>
+  <p class="meta">Enquanto a data não sai, o plano mira em 01/04/2027. Saiu a data? Coloque o dia e marque "confirmada": as fases se recalculam.</p>`;
+}
+
+function vGuia(){
+  const kg=parseFloat(String(S.cfg.peso).replace(',','.'))||PESO0;
+  return `
+  <h2 style="margin-top:26px">O prato: o que mais tira a barriga e o peito</h2>
+  <div class="step"><b class="n">${Math.round(kg*1.8)}</b><div><b>gramas de proteína por dia</b> (1,8 g por kg, para ${kg} kg). Uns 35 a 40 g em cada uma de 4 a 5 refeições: 150 g de frango têm uns 45 g; 3 ovos, uns 18 g.</div></div>
+  <div class="step"><b class="n">${KCAL.toLocaleString('pt-BR')}</b><div><b>kcal por dia, mais ou menos.</b> Você gasta perto de 3.000 num dia de treino (estimativa para uns 35 anos); 500 a menos tira cerca de 0,5 kg por semana. Quem manda é a fita métrica: se a cintura não baixar em 2 semanas, corte mais um pouco.</div></div>
+  <div class="step"><b class="n">${PESO_META}</b><div><b>kg é a meta para abril</b> (hoje ${PESO0} kg). Cada 1% de peso a menos vale uns 18 m no teste de 12 min: 8 kg a menos são uns 150 m de graça.</div></div>
+  <div class="step"><b class="n">8 mil</b><div><b>passos por dia</b> fora o treino. Gasta calorias sem cansar a perna para a academia.</div></div>
+  <div class="step"><b class="n">2</b><div><b>marmitas para o plantão de 24h.</b> Corte primeiro o refrigerante, o doce e o lanche da madrugada.</div></div>
+
+  <h2 style="margin-top:26px">O que esperar até abril</h2>
+  <div class="scroll"><table><thead><tr><th>Meta</th><th>Provável</th></tr></thead><tbody>
+  ${[['Peso','97 → cerca de 89 kg'],['Cintura','8 a 10 cm a menos'],['Peito','bem menos gordura; glândula, se houver, não sai'],['Braço','mais cheio e marcado; a fita pode subir só 1 a 2 cm porque a gordura sai enquanto o músculo entra'],['Barra','8 → 12 a 14'],['Flexão','30 → 40 ou mais'],['Abdominal','42 → 50 ou mais'],['Corrida','2.700 m é possível, e é a meta mais difícil']].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}
+  </tbody></table></div>
+
+  <details style="margin-top:20px"><summary>Os estudos por trás de cada escolha</summary>
+  <ul>
+   <li>Intervalado foi o que mais reduziu gordura visceral em adultos acima do peso: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13471668/">meta-análise em rede</a> e <a href="https://www.researchgate.net/publication/376073930_Effects_of_various_exercise_types_on_visceral_adipose_tissue_in_individuals_with_overweight_and_obesity_A_systematic_review_and_network_meta-analysis_of_84_randomized_controlled_trials">84 estudos</a>.</li>
+   <li>Tríceps com o braço acima da cabeça cresceu mais: <a href="https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279">Maeo et al., 2023</a> (<a href="https://www.strongerbyscience.com/research-spotlight-triceps/">resumo</a>).</li>
+   <li>Carga na parte esticada do músculo (rosca scott, extensora funda, panturrilha embaixo): <a href="https://www.strongerbyscience.com/stretch-mediated-hypertrophy/">Kassiano, Pedrosa e outros</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7460162/">rosca scott</a>.</li>
+   <li>Mais séries por semana dão mais músculo, com retorno menor a cada série extra: <a href="https://www.researchgate.net/publication/398333408_The_Resistance_Training_Dose_Response_Meta-Regressions_Exploring_the_Effects_of_Weekly_Volume_and_Frequency_on_Muscle_Hypertrophy_and_Strength_Gains_The_Resistance_Training_Dose_ResponseJ_C_Pelland_et">Pelland et al.</a></li>
+   <li>Parar perto do limite: <a href="https://pubmed.ncbi.nlm.nih.gov/36334240/">Refalo et al., 2023</a>.</li>
+   <li>Treinar o próprio exercício do teste melhora o teste: <a href="https://apps.dtic.mil/sti/tr/pdf/ADA554498.pdf">Marinha dos EUA</a>, <a href="https://journals.lww.com/nsca-jscr/Fulltext/2008/03000/Effects_of_Two_Different_Eight_Week_Training.28.aspx">exército (abdominal +50%)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28674600/">recrutas em 12 semanas</a>.</li>
+   <li>Peso corporal e corrida de 12 min: <a href="https://ncbi.nlm.nih.gov/books/NBK235957">Cureton</a>.</li>
+   <li>Proteína: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton et al., 2018</a>. Antebraço: <a href="https://builtwithscience.com/forearm-exercises/">braquiorradial</a>. Gordura no peito: <a href="https://en.wikipedia.org/wiki/Adipomastia">adipomastia</a>.</li>
+  </ul></details>
+  <p class="meta" style="margin-top:14px">Este plano não substitui avaliação médica. Dor no peito, tontura ou dor articular que piora: pare e procure o médico.</p>`;
+}
+
+function vProg(){
+  const tafs=[BASE,...S.taf].sort((a,b)=>a.d<b.d?-1:1);
+  const last=tafs[tafs.length-1];
+  const linhas=[['Corrida 12 min','m',' m'],['Barra','barra',''],['Flexão','flex',''],['Abdominal remador','abd','']];
+  const w=semana(),alvo=ALVO_M.find(x=>x[0]>=w)||ALVO_M[3];
+  return `<h2>Rumo ao TAF</h2>
+  <div style="margin-top:10px">
+  ${linhas.map(([n,k,u])=>{const v=+last[k]||0,b=BASE[k],m=META[k],pc=Math.min(100,Math.round(v/m*100));return `<div class="row" style="justify-content:space-between"><b>${n}</b><span><b>${v.toLocaleString('pt-BR')}${u}</b> <small>· início ${b.toLocaleString('pt-BR')} · meta ${m.toLocaleString('pt-BR')}${u}</small></span></div><div class="bar"><i class="${pc>=100?'':'r'}" style="width:${pc}%"></i></div>`}).join('')}
+  ${(()=>{const ms=S.med.filter(m=>parseFloat(String(m.peso).replace(',','.'))>0).sort((a,b)=>a.d<b.d?-1:1);const p=ms.length?parseFloat(String(ms[ms.length-1].peso).replace(',','.')):PESO0;const pc=Math.max(0,Math.min(100,Math.round((PESO0-p)/(PESO0-PESO_META)*100)));return `<div class="row" style="justify-content:space-between"><b>Peso</b><span><b>${p.toLocaleString('pt-BR')} kg</b> <small>· início ${PESO0} · meta ${PESO_META} kg</small></span></div><div class="bar"><i class="${pc>=100?'':'r'}" style="width:${pc}%"></i></div>`})()}
+  </div>
+  <p class="meta">Metas: corrida = exigência do TAF da promoção. Barra 14, flexão 45 e abdominal 50 são metas nossas, para você ter folga no dia.</p>
+
+  <h3 style="margin-top:20px">Corrida de 12 min</h3>
+  <p class="meta">Próxima meta: <b>${alvo[1].toLocaleString('pt-BR')} m</b> até a semana ${alvo[0]}.</p>
+  <svg id="chart" width="100%" height="220" role="img" aria-label="Evolução da corrida de 12 minutos"></svg>
+
+  <h3 style="margin-top:20px">Registrar simulado do TAF</h3>
+  <div class="grid2">
+    <div><label for="t-d">Data</label><input type="date" id="t-d" value="${today()}"></div>
+    <div><label for="t-m">Corrida 12 min (metros)</label><input id="t-m" inputmode="numeric"></div>
+    <div><label for="t-b">Barras</label><input id="t-b" inputmode="numeric"></div>
+    <div><label for="t-f">Flexões</label><input id="t-f" inputmode="numeric"></div>
+    <div><label for="t-a">Abdominais</label><input id="t-a" inputmode="numeric"></div>
+    <div style="align-self:end"><button class="p" id="t-save" style="width:100%">Salvar simulado</button></div>
+  </div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Data</th><th>Corrida</th><th>Barra</th><th>Flexão</th><th>Abd.</th><th></th></tr></thead><tbody>
+  ${tafs.slice().reverse().map(t=>`<tr><td>${br(t.d)}</td><td>${esc(t.m||'–')}</td><td>${esc(t.barra||'–')}</td><td>${esc(t.flex||'–')}</td><td>${esc(t.abd||'–')}</td><td>${t.id?`<button class="ghost" data-del="taf" data-id="${esc(t.id)}" aria-label="Apagar">×</button>`:'<small>TAF</small>'}</td></tr>`).join('')}
+  </tbody></table></div>
+
+  <h3 style="margin-top:24px">Medidas · a cada 2 semanas</h3>
+  <p class="meta">A fita métrica mostra melhor que a balança: a barriga cai enquanto o braço sobe. Meça de manhã, em jejum.</p>
+  <div class="grid2">
+    <div><label for="m-p">Peso (kg)</label><input id="m-p" inputmode="decimal"></div>
+    <div><label for="m-c">Cintura no umbigo (cm)</label><input id="m-c" inputmode="decimal"></div>
+    <div><label for="m-b">Braço contraído (cm)</label><input id="m-b" inputmode="decimal"></div>
+    <div><label for="m-a">Antebraço (cm)</label><input id="m-a" inputmode="decimal"></div>
+    <div><label for="m-x">Coxa (cm)</label><input id="m-x" inputmode="decimal"></div>
+    <div style="align-self:end"><button class="p" id="m-save" style="width:100%">Salvar medidas</button></div>
+  </div>
+  ${S.med.length?`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Data</th><th>Peso</th><th>Cintura</th><th>Braço</th><th>Antebr.</th><th>Coxa</th><th></th></tr></thead><tbody>
+  ${S.med.slice().sort((a,b)=>a.d<b.d?1:-1).map(m=>`<tr><td>${br(m.d)}</td><td>${esc(m.peso||'–')}</td><td>${esc(m.cint||'–')}</td><td>${esc(m.braco||'–')}</td><td>${esc(m.ante||'–')}</td><td>${esc(m.coxa||'–')}</td><td><button class="ghost" data-del="medidas" data-id="${esc(m.id)}" aria-label="Apagar">×</button></td></tr>`).join('')}
+  </tbody></table></div>`:'<p class="meta">Nenhuma medida ainda. Faça a primeira hoje.</p>'}
+
+  <h3 style="margin-top:24px">Treinos feitos</h3>
+  ${S.sess.length?`<div class="scroll"><table><thead><tr><th>Data</th><th>Treino</th><th>Nota</th><th></th></tr></thead><tbody>
+  ${S.sess.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,40).map(s=>{const x=EX[s.t]||RUN[s.t];const n=s.t==='D'?'Base diária':s.pulado?(x?x.n:s.t)+' (pulado)':(x?x.n:s.t)+(s.v==='k'?' · curto':'')+(s.ss?' · bi-série':'');return `<tr><td>${br(s.d)}</td><td>${esc(n)}${s.km?` · ${esc(s.km)} km`:''}</td><td>${esc(s.nota||'')}</td><td><button class="ghost" data-del="sessoes" data-id="${esc(s.id)}" aria-label="Apagar">×</button></td></tr>`}).join('')}
+  </tbody></table></div>`:'<p class="meta">O primeiro treino concluído aparece aqui.</p>'}`;
+}
+
+/* ---------- gráfico ---------- */
+function chart(){
+  const svg=$('chart');if(!svg)return;
+  const W=svg.clientWidth||320,H=220,pl=46,pr=12,pt=14,pb=28;
+  const pts=[BASE,...S.taf].filter(t=>+t.m>0).sort((a,b)=>a.d<b.d?-1:1);
+  const d0=parse(S.cfg.inicio)-864e5,d1=parse(S.cfg.taf);
+  const x=d=>pl+(parse(d)-d0)/(d1-d0)*(W-pl-pr);
+  const lo=2000,hi=2800,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g='';
+  [2000,2200,2400,2600,2800].forEach(v=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v.toLocaleString('pt-BR')}</text>`);
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(2700)}" y2="${y(2700)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-pr}" y="${y(2700)-6}" text-anchor="end" style="fill:var(--red);font-weight:700">meta 2.700</text>`;
+  const ini=parse(S.cfg.inicio);
+  const al=ALVO_M.map(([w,v])=>{const d=new Date(ini);d.setDate(d.getDate()+w*7-1);return[ymd(d),v]}).filter(a=>a[0]<=S.cfg.taf);
+  g+=`<polyline fill="none" stroke="var(--mut)" stroke-dasharray="2 4" points="${[[BASE.d,BASE.m],...al].map(a=>x(a[0])+','+y(a[1])).join(' ')}"/>`;
+  g+=`<polyline fill="none" stroke="var(--ink)" stroke-width="3" points="${pts.map(p=>x(p.d)+','+y(+p.m)).join(' ')}"/>`;
+  pts.forEach(p=>g+=`<circle cx="${x(p.d)}" cy="${y(+p.m)}" r="5" fill="var(--ink)"/>`);
+  const l=pts[pts.length-1];g+=`<text x="${Math.min(x(l.d)+8,W-pr-40)}" y="${y(+l.m)+18}" style="fill:var(--ink);font-weight:700">${(+l.m).toLocaleString('pt-BR')}</text>`;
+  g+=`<text x="${pl}" y="${H-6}">${br(S.cfg.inicio)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">TAF ${br(S.cfg.taf)}</text>`;
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>chart());
+
+/* ---------- render ---------- */
+function render(){
+  hdr();
+  const vs={hoje:vHoje,treino:vTreino,plano:vPlano,prog:vProg,guia:vGuia};
+  for(const k in vs){const el=$('v-'+k);el.classList.toggle('hide',k!==tab);if(k===tab)el.innerHTML=vs[k]()}
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab||(tab==='treino'&&b.dataset.v==='hoje')?'page':'false'));
+  if(tab==='prog'){const s=$('chart');if(s){ro.disconnect();ro.observe(s);chart()}}
+}
+const go=v=>{tab=v;render();scrollTo(0,0);snap()};
+const snap=()=>{try{localStorage.setItem(LS+'-draft',JSON.stringify({tab,cur}))}catch(e){}};
+
+/* ---------- cronômetro ---------- */
+/* O apito vai DENTRO de um arquivo de áudio do tamanho exato do descanso: silêncio + bipes no fim.
+   Áudio que já está tocando continua com a tela desligada, ao contrário de um timer comum. */
+let tEnd=0,tInt=null,audio=null,aUrl=null;
+function wav(sec){
+  const sr=8000,n=Math.round(sec*sr),buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  const b=new Uint8Array(buf,44);b.fill(128);
+  const bip=(t0,dur,hz,amp)=>{const a=Math.max(0,Math.round(t0*sr)),z=Math.min(n,a+Math.round(dur*sr));for(let i=a;i<z;i++)b[i]=128+Math.round(amp*Math.sin(2*Math.PI*hz*(i-a)/sr))};
+  if(sec>12)bip(sec-10,.15,660,60);
+  [3,2,1].forEach(k=>bip(sec-k-0.6,.12,660,70));
+  bip(sec-0.6,.6,990,110);
+  return new Blob([buf],{type:'audio/wav'});
+}
+function tocar(sec){
+  try{
+    if(!audio){audio=new Audio();audio.setAttribute('playsinline','')}
+    if(aUrl)URL.revokeObjectURL(aUrl);
+    aUrl=URL.createObjectURL(wav(sec));audio.src=aUrl;audio.currentTime=0;
+    const p=audio.play();p&&p.catch(()=>{$('tmsg').textContent='O celular bloqueou o som. Toque em Descanso de novo.'});
+    if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Descanso '+mmss(sec),artist:'Treino Corpo + TAF'})}
+  }catch(e){}
+}
+function tick(){const s=Math.ceil((tEnd-Date.now())/1000);if(s<=0){$('tleft').textContent='0:00';clearInterval(tInt);tInt=null;try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}setTimeout(()=>$('timer').classList.add('hide'),2500);return}$('tleft').textContent=mmss(s)}
+function rest(sec){tEnd=Date.now()+sec*1000;$('tmsg').textContent='';tocar(sec);$('timer').classList.remove('hide');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
+$('t30').onclick=()=>{const left=Math.max(1,(tEnd-Date.now())/1000)+30;rest(left)};
+$('tstop').onclick=()=>{clearInterval(tInt);tInt=null;try{audio&&audio.pause()}catch(e){}$('timer').classList.add('hide')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tInt)tick()});
+
+/* manter a tela ligada durante o treino (alternativa a deixar a tela apagar) */
+let lock=null;
+async function telaLigada(b){
+  try{
+    if(lock){await lock.release();lock=null;b.textContent='Manter tela ligada';return}
+    lock=await navigator.wakeLock.request('screen');b.textContent='Tela ligada ✓ (toque para soltar)';
+    lock.addEventListener('release',()=>{lock=null;const x=$('wl');if(x)x.textContent='Manter tela ligada'});
+  }catch(e){b.textContent='Este navegador não deixa';b.disabled=true}
+}
+
+/* ---------- eventos ---------- */
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.v==='hoje'&&cur?'treino':b.dataset.v)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.start){cur={t:b.dataset.start,v:b.dataset.v2,vals:{},start:Date.now()};cur.ss=false;go('treino');return}
+  if(b.dataset.set&&cur){const id=b.dataset.set,i=+b.dataset.i,v=cur.vals[id]=cur.vals[id]||{};v.sets=v.sets||[];const x=v.sets[i]=v.sets[i]||{};x.ok=!x.ok;
+    if(x.ok&&!x.kg&&i>0&&v.sets[i-1]&&v.sets[i-1].kg){x.kg=v.sets[i-1].kg}
+    const nS=document.querySelectorAll(`[data-set="${id}"]`).length;v.ok=v.sets.filter(y=>y&&y.ok).length>=nS;snap();
+    if(x.ok&&b.dataset.pr!=='1')rest(PESADO.includes(id)?120:90);
+    const y=scrollY;render();scrollTo(0,y);return}
+  if(b.dataset.mais&&cur){const id=b.dataset.mais,v=cur.vals[id]=cur.vals[id]||{};v.n=document.querySelectorAll(`[data-set="${id}"]`).length+1;snap();const y=scrollY;render();scrollTo(0,y);return}
+  if(b.dataset.menos&&cur){const id=b.dataset.menos,v=cur.vals[id]=cur.vals[id]||{};v.n=Math.max(1,document.querySelectorAll(`[data-set="${id}"]`).length-1);snap();const y=scrollY;render();scrollTo(0,y);return}
+  if(b.id==='sstog'&&cur){cur.ss=!(cur.ss===true);snap();render();return}
+  if(b.dataset.skip){add('sessoes',{d:today(),t:b.dataset.skip,pulado:true});return}
+  if(b.id==='bdOk'){add('sessoes',{d:today(),t:'D'});return}
+  if(b.dataset.ok){const v=cur.vals[b.dataset.ok]=cur.vals[b.dataset.ok]||{};v.ok=!v.ok;b.setAttribute('aria-pressed',v.ok);b.closest('.ex').classList.toggle('done',v.ok);snap();return}
+  if(b.dataset.rest){rest(+b.dataset.rest);return}
+  if(b.id==='wl'){telaLigada(b);return}
+  if(b.id==='tsom'){rest(5);return}
+  if(b.id==='cancelar'){cur=null;go('hoje');return}
+  if(b.id==='concluir'){
+    const t=cur.t,o={d:today(),t,v:cur.v,ss:cur.ss===true,nota:($('nota')||{}).value||'',min:Math.round((Date.now()-cur.start)/60000)};
+    if(EX[t]){o.items=EX[t].l.map(e=>{const v=cur.vals[e.id]||{},alt=S.cfg.alts[e.id]|0,st=(v.sets||[]).filter(x=>x&&(x.kg||x.reps||x.ok));const kgs=[...new Set(st.map(x=>x.kg).filter(Boolean))];return{id:e.id,n:alt?e.alts[alt-1]:e.n,kg:kgs.join('/')||v.kg||'',reps:st.map(x=>x.reps||'-').join(',')||v.reps||'',ok:!!v.ok||(st.length>0&&st.every(x=>x.ok)),sets:st}}).filter(i=>i.kg||i.reps||i.ok)}
+    else{o.km=$('r-km').value;o.min=$('r-min').value||o.min}
+    cur=null;tab='hoje';add('sessoes',o);snap();scrollTo(0,0);return}
+  if(b.id==='t-save'){const o={d:$('t-d').value||today(),m:$('t-m').value,barra:$('t-b').value,flex:$('t-f').value,abd:$('t-a').value};if(!o.m&&!o.barra&&!o.flex&&!o.abd)return;add('taf',o);return}
+  if(b.id==='m-save'){const o={d:today(),peso:$('m-p').value,cint:$('m-c').value,braco:$('m-b').value,ante:$('m-a').value,coxa:$('m-x').value};if(!Object.values(o).slice(1).some(Boolean))return;add('medidas',o);return}
+  if(b.dataset.del){remove(b.dataset.del,b.dataset.id);return}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.sf&&cur){const v=cur.vals[t.dataset.e]=cur.vals[t.dataset.e]||{};v.sets=v.sets||[];const x=v.sets[+t.dataset.i]=v.sets[+t.dataset.i]||{};x[t.dataset.sf]=t.value;snap();return}
+  if(t.dataset.e&&cur){const v=cur.vals[t.dataset.e]=cur.vals[t.dataset.e]||{};v[t.dataset.f]=t.value;snap()}
+  if(cur&&(t.id==='r-km'||t.id==='r-min'||t.id==='nota')){cur[t.id==='nota'?'nota':t.id.slice(2)]=t.value;snap()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.alt){S.cfg.alts={...S.cfg.alts,[t.dataset.alt]:+t.value};saveCfg();render();return}
+  if(t.id==='c-taf'&&t.value){S.cfg.taf=t.value;saveCfg();render()}
+  if(t.id==='c-ini'&&t.value){S.cfg.inicio=t.value;saveCfg();render()}
+  if(t.id==='c-peso'){S.cfg.peso=t.value;saveCfg()}
+  if(t.id==='c-ok'){S.cfg.tafOk=t.checked;saveCfg();render()}
+});
+
+/* ---------- início ---------- */
+lsLoad();
+if(S.cfg.taf==='2027-04-15'&&!S.cfg.tafOk)S.cfg.taf='2027-04-01';
+if(!S.cfg.peso)S.cfg.peso='97';
+try{const d=JSON.parse(localStorage.getItem(LS+'-draft')||'null');if(d&&d.cur){cur=d.cur;tab='treino'}}catch(e){}
+const hot=window.claude&&window.claude.hot;
+if(hot){try{hot.snapshot(()=>({tab,cur}));hot.ready&&hot.ready(d=>{if(d&&d.cur){cur=d.cur;tab=d.tab||'treino';render()}})}catch(e){}}
+render();
+$('sync').textContent='Salvo neste aparelho.';
+
+(async()=>{
+  if(!(window.claude&&window.claude.use))return;
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db)return;
+  const timer=setTimeout(()=>{$('sync').textContent='Ainda conectando à nuvem… o que você salvar fica neste aparelho.'},10000);
+  const map=(col,key)=>db.collection(col).onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(timer);$('sync').textContent='Salvo na nuvem: abre igual em qualquer aparelho.'}
+    if(s.metadata.fromCache&&s.empty)return;
+    S[key]=s.docs.map(d=>({id:d.id,...d.data()}));lsSave();
+    if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render();
+  },()=>{clearTimeout(timer);$('sync').textContent='Sem conexão com a nuvem agora; salvando neste aparelho.'});
+  map('sessoes','sess');map('taf','taf');map('medidas','med');
+  db.doc('cfg/geral').onSnapshot(s=>{if(s.exists){Object.assign(S.cfg,s.data());S.cfg.alts={...(s.data().alts||{})};lsSave();if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}},()=>{});
+})();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
