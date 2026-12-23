@@ -56,6 +56,7 @@ ul.plain{list-style:none;padding:0;margin:0}
 .set{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
 .set b{font-size:15px;color:var(--mut)}
 .set.ok input{background:var(--soft)}
+.desc{margin-top:10px}
 .nodesc{font-weight:700;color:var(--red);margin-top:8px}
 .last{font-size:14px;margin-top:4px}
 .inp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:end}
@@ -264,6 +265,10 @@ const SSC={
 };
 const PESADO=['incl','hack','barra','stiff','chin','smith','lp','bulg','desenv'];
 function nSer(txt){const m=String(txt).replace(/<[^>]+>/g,'').match(/(\d+)\s*(?:×|x|séries)/);const n=m?+m[1]:3;return Math.min(Math.max(n,1),8)}
+const recDesc=id=>PESADO.includes(id)?120:90;
+const descOf=id=>{const v=S.cfg.desc&&+S.cfg.desc[id];const r=recDesc(id);return v&&v<=r?v:r};
+const tdesc=x=>x>=60&&x%60===0?(x/60)+' min':x>60?'1 min '+(x-60)+' s':x+' s';
+function descOpts(id){const r=recDesc(id),cur=descOf(id);return [r,...[90,75,60,45,30].filter(x=>x<r)].map(x=>`<option value="${x}"${x===cur?' selected':''}>${tdesc(x)}${x===r?' · recomendado':''}</option>`).join('')}
 const nomeEx=e=>{const a=S.cfg.alts[e.id]|0;return a?e.alts[a-1]:e.n};
 const RUN={
  T:{n:'Corrida: tiros',sub:'Intervalado: o que mais tira gordura da barriga e sobe o fôlego',dur:'30–40 min',
@@ -411,7 +416,7 @@ function exItem(e,f,t,prox){
         <button class="chk" data-set="${e.id}" data-i="${i}" data-pr="${prox?1:0}" aria-pressed="${!!x.ok}" aria-label="Série ${i+1} feita${prox?'':' e começar descanso'}">✓</button></div>`}).join('')}
       <div class="row"><button class="ghost" data-mais="${e.id}">+ série</button>${nS>1?`<button class="ghost" data-menos="${e.id}">− série</button>`:''}</div>
     </div>
-    ${prox?`<div class="nodesc">Sem descanso: vai direto para ${esc(prox)}.</div>`:`<div class="row" style="margin-top:8px"><span class="meta">Ao marcar ✓ numa série o descanso começa sozinho. Trocar:</span><button class="ghost" data-rest="60">60 s</button><button class="ghost" data-rest="90">90 s</button><button class="ghost" data-rest="120">2 min</button></div>`}
+    ${prox?`<div class="nodesc">Sem descanso: vai direto para ${esc(prox)}.</div>`:`<div class="desc"><label for="ds-${e.id}">Descanso entre séries (começa sozinho ao marcar ✓)</label><div class="row"><select id="ds-${e.id}" data-desc="${e.id}" style="flex:1">${descOpts(e.id)}</select><button class="ghost" data-rest="${descOf(e.id)}">Começar agora</button></div></div>`}
   </div>`;
 }
 function ultimo(id){
@@ -650,7 +655,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.set&&cur){const id=b.dataset.set,i=+b.dataset.i,v=cur.vals[id]=cur.vals[id]||{};v.sets=v.sets||[];const x=v.sets[i]=v.sets[i]||{};x.ok=!x.ok;
     if(x.ok&&!x.kg&&i>0&&v.sets[i-1]&&v.sets[i-1].kg){x.kg=v.sets[i-1].kg}
     const nS=document.querySelectorAll(`[data-set="${id}"]`).length;v.ok=v.sets.filter(y=>y&&y.ok).length>=nS;snap();
-    if(x.ok&&b.dataset.pr!=='1')rest(PESADO.includes(id)?120:90);
+    if(x.ok&&b.dataset.pr!=='1')rest(descOf(id));
     const y=scrollY;render();scrollTo(0,y);return}
   if(b.dataset.mais&&cur){const id=b.dataset.mais,v=cur.vals[id]=cur.vals[id]||{};v.n=document.querySelectorAll(`[data-set="${id}"]`).length+1;snap();const y=scrollY;render();scrollTo(0,y);return}
   if(b.dataset.menos&&cur){const id=b.dataset.menos,v=cur.vals[id]=cur.vals[id]||{};v.n=Math.max(1,document.querySelectorAll(`[data-set="${id}"]`).length-1);snap();const y=scrollY;render();scrollTo(0,y);return}
@@ -679,6 +684,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.desc){S.cfg.desc={...(S.cfg.desc||{}),[t.dataset.desc]:+t.value};saveCfg();const b=t.parentNode.querySelector('[data-rest]');if(b)b.dataset.rest=t.value;return}
   if(t.dataset.alt){S.cfg.alts={...S.cfg.alts,[t.dataset.alt]:+t.value};saveCfg();render();return}
   if(t.id==='c-taf'&&t.value){S.cfg.taf=t.value;saveCfg();render()}
   if(t.id==='c-ini'&&t.value){S.cfg.inicio=t.value;saveCfg();render()}
