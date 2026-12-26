@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0e0f11;--card:#17191d;--card2:#22252a;--ink:#f3f3f0;--mut:#9da0a8;--line:#2c3036;--red:#ff2d46;--red2:#3a1119;--soft:#22252a;--on:#fff}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-stretch:108%;font-weight:800;line-height:1.08;margin:0}
 h1{font-size:20px}h2{font-size:clamp(24px,6vw,32px)}h3{font-size:17px}
@@ -57,7 +57,8 @@ a{color:#ff7a8a}
 /* metas */
 .goal{padding:10px 0;border-top:1px solid var(--line)}
 .goal:first-child{border-top:0}
-.goal .v{font-size:22px;font-weight:800;font-stretch:112%}
+.goal .v{font-size:22px;font-weight:800;font-stretch:112%;white-space:nowrap}
+.goal .row.between>span:first-child{flex:1}
 .bar{height:8px;background:var(--card2);border-radius:8px;position:relative;margin:6px 0 2px;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:8px}
 .bar i.r{background:var(--red)}
@@ -76,7 +77,16 @@ a{color:#ff7a8a}
 .ex.done h3::after{content:"  ✓";color:var(--red)}
 .rx{display:inline-block;background:var(--red2);color:#ffb3bd;font-weight:700;padding:2px 10px;border-radius:8px;margin:6px 0 2px;font-size:15px}
 .sets{display:grid;gap:6px;margin-top:10px}
-.set,.sh{display:grid;grid-template-columns:2em minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 46px;gap:6px;align-items:center}
+.set,.sh{display:grid;grid-template-columns:1.6em minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 46px;gap:6px;align-items:center}
+.sets.nopv .set,.sets.nopv .sh{grid-template-columns:1.6em minmax(0,1fr) minmax(0,1fr) 46px}
+.exhead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left;min-height:48px}
+.exhead span:first-child{display:flex;flex-direction:column;min-width:0}
+.exhead small{font-weight:500}
+.ex.col{padding:8px 14px}
+.ex.col .rx{margin:0;max-width:42%;text-align:center;flex:none}
+.exf .row{flex-wrap:nowrap}
+.exf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.exf button{min-height:40px;padding:4px 12px}
 .sh{font-size:13px;color:var(--mut)}
 .set b{color:var(--mut);text-align:center}
 .set input{text-align:center;padding:6px 4px}
@@ -116,7 +126,7 @@ svg text{fill:var(--mut);font:13px Archivo,sans-serif}
 .spark i{flex:1;max-width:14px;background:var(--red);border-radius:3px 3px 0 0;min-height:3px;opacity:.85}
 .up{color:#ff7a8a;font-weight:800}
 .hide{display:none!important}
-@media(max-width:380px){.set,.sh{grid-template-columns:1.6em minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px}}
+
 @media(prefers-reduced-motion:no-preference){.ex{transition:opacity .2s}}
 </style>
 </head>
@@ -424,7 +434,7 @@ function vHoje(){
     <div class="k">Treino sugerido para hoje</div>
     <h2>${info.n}</h2>
     <div>${info.sub} · ${info.dur}</div>
-    <div class="chips">${info.l.map(e=>`<span>${esc(nomeEx(e).replace(/\s*\(.*?\)/,''))}</span>`).join('')}</div>
+    <div class="chips">${info.l.slice(0,4).map(e=>`<span>${esc(nomeEx(e).replace(/\s*\(.*?\)/,'').replace(/:.*$/,''))}</span>`).join('')}${info.l.length>4?`<span>+${info.l.length-4}</span>`:''}</div>
     <div class="row" style="margin-top:12px">
       <button class="p" data-start="${t}" data-v2="c">Começar treino</button>
       <button data-start="${t}" data-v2="k">Versão curta · 35 min</button>
@@ -447,24 +457,29 @@ function prevSets(id){
     const kg=String(it.kg||'').split('/'),rp=String(it.reps||'').split(',');return{d:x.d,sets:rp.map((r,i)=>({kg:kg[Math.min(i,kg.length-1)]||'',reps:r}))}}
   return null;
 }
-function exItem(e,f,t,prox){
+function exItem(e,f,t,prox,aberto){
   const alt=S.cfg.alts[e.id]|0,nome=alt?e.alts[alt-1]:e.n;
   const v=(cur.vals[e.id]||{}),mx=e.mx?melhor(e.mx):0,pv=prevSets(e.id);
   const sets=v.sets||[],nS=v.n||Math.max(nSer(e.rx(f,mx)),sets.length);
+  const feitas=sets.filter(x=>x&&x.ok).length;
+  if(!aberto){const st=v.ok?'✓ feito'+(feitas?` · ${feitas} ${feitas===1?'série':'séries'}`:''):feitas?`${feitas} de ${nS} séries`:'';
+    return `<article class="ex col ${v.ok?'done':''}" id="ex-${e.id}"><button class="exhead" data-open="${e.id}" aria-label="Abrir ${esc(nome)}"><span><b>${esc(nome)}</b>${st?`<small>${st}</small>`:''}</span><span class="rx">${e.rx(f,mx).replace(/<br>.*/,'').replace(/ · .*/,'')}</span></button></article>`}
   const pf=x=>x?(x.kg?esc(x.kg)+(e.u==='reps'?' kg extra':' kg')+' × ':'')+esc(x.reps||'–'):'–';
   return `<article class="ex ${v.ok?'done':''}" id="ex-${e.id}">
     <h3>${esc(nome)}</h3>
     <span class="rx">${e.rx(f,mx)}</span>
-    <div class="sets">
-      <div class="sh"><span>Série</span><span>Anterior${pv?' · '+br(pv.d):''}</span><span>${e.u==='reps'?'+kg':'kg'}</span><span>Reps</span><span></span></div>
-      ${Array.from({length:nS},(_,i)=>{const x=sets[i]||{};return `<div class="set ${x.ok?'ok':''}"><b>${i+1}</b><span class="prev">${pv?pf(pv.sets[i]):'–'}</span>
+    <div class="sets ${pv?'':'nopv'}">
+      <div class="sh"><span>#</span>${pv?`<span>Anterior · ${br(pv.d)}</span>`:''}<span>${e.u==='reps'?'+kg':'kg'}</span><span>Reps</span><span></span></div>
+      ${Array.from({length:nS},(_,i)=>{const x=sets[i]||{};return `<div class="set ${x.ok?'ok':''}"><b>${i+1}</b>${pv?`<span class="prev">${pf(pv.sets[i])}</span>`:''}
         <input aria-label="Série ${i+1}: ${e.u==='reps'?'peso extra':'carga'} em kg" placeholder="${pv&&pv.sets[i]&&pv.sets[i].kg?esc(pv.sets[i].kg):(e.u==='reps'?'0':'kg')}" inputmode="decimal" data-sf="kg" data-e="${e.id}" data-i="${i}" value="${esc(x.kg||'')}">
         <input aria-label="Série ${i+1}: repetições" placeholder="${pv&&pv.sets[i]&&pv.sets[i].reps?esc(pv.sets[i].reps):'reps'}" inputmode="numeric" data-sf="reps" data-e="${e.id}" data-i="${i}" value="${esc(x.reps||'')}">
         <button class="chk" data-set="${e.id}" data-i="${i}" data-pr="${prox?1:0}" aria-pressed="${!!x.ok}" aria-label="Série ${i+1} feita${prox?'':' e começar descanso'}">✓</button></div>`}).join('')}
-      <div class="row"><button class="ghost" data-mais="${e.id}">+ série</button>${nS>1?`<button class="ghost" data-menos="${e.id}">− série</button>`:''}${pv?'<small>Bateu o topo das repetições em todas? Suba 1 a 2 kg.</small>':''}</div>
     </div>
-    ${prox?`<div class="nodesc">Sem descanso: vai direto para ${esc(prox)}.</div>`:`<div class="desc"><label for="ds-${e.id}">Descanso (começa sozinho ao marcar ✓)</label><div class="row"><select id="ds-${e.id}" data-desc="${e.id}" style="flex:1">${descOpts(e.id)}</select><button class="ghost" data-rest="${descOf(e.id)}">Começar agora</button></div></div>`}
-    <details><summary>Como fazer e trocar aparelho</summary>
+    <div class="exf"><div class="row"><button class="ghost" data-mais="${e.id}" aria-label="Mais uma série">+ série</button>${nS>1?`<button class="ghost" data-menos="${e.id}" aria-label="Uma série a menos">−</button>`:''}</div>
+      ${prox?`<small class="nodesc" style="margin:0;text-align:right">Sem descanso: vai para o próximo</small>`:`<small>Descanso ${tdesc(descOf(e.id))}</small>`}</div>
+    ${pv?'<p class="meta" style="margin-top:6px">Fechou todas as séries no topo das repetições? Suba 1 a 2 kg.</p>':''}
+    <details><summary>Como fazer e ajustes</summary>
+      ${prox?'':`<div class="desc" style="margin:0 0 10px"><label for="ds-${e.id}">Descanso (começa sozinho ao marcar ✓)</label><div class="row"><select id="ds-${e.id}" data-desc="${e.id}" style="flex:1 1 160px">${descOpts(e.id)}</select><button class="ghost" data-rest="${descOf(e.id)}">Começar agora</button></div></div>`}
       <p class="how">${e.how}</p>
       <a class="yt" href="${yt(nome)}" target="_blank" rel="noopener">Ver como faz no YouTube ›</a>
       <label for="alt-${e.id}" style="margin-top:6px">Aparelho ocupado ou não tem?</label>
@@ -483,17 +498,21 @@ function vTreino(){
   if(EX[t]){
     const ss=cur.ss===true,byId=id=>EX[t].l.find(e=>e.id===id);
     let nss=0;
+    let abertoIds=[];
     const grp=(ids,fixo)=>{const it=ids.map(byId);nss++;const tipo=it.length>2?'Tri-série':'Bi-série';
-      return `<div class="ss"><div class="ssh">${tipo} ${nss}: ${it.map(e=>esc(nomeEx(e))).join(' + ')}</div><p class="meta" style="padding:0 4px">${fixo?'Método do Ritchson: os 3 seguidos, sem descanso entre eles; depois descansa 2 min. São 4 voltas.':'1 série de cada, um seguido do outro; depois descansa.'}</p>${it.map((e,i)=>exItem(e,f,t,i<it.length-1?nomeEx(it[i+1]):'')).join('')}</div>`};
+      return `<div class="ss"><div class="ssh">${tipo} ${nss}: ${it.map(e=>esc(nomeEx(e))).join(' + ')}</div><p class="meta" style="padding:0 4px">${fixo?'Método do Ritchson: os 3 seguidos, sem descanso entre eles; depois descansa 2 min. São 4 voltas.':'1 série de cada, um seguido do outro; depois descansa.'}</p>${it.map((e,i)=>exItem(e,f,t,i<it.length-1?nomeEx(it[i+1]):'',abre.includes(e.id))).join('')}</div>`};
     const ordem=ORD[t][cur.v==='k'?'k':'c'];
     const ids=ordem.flatMap(x=>typeof x==='string'?[x]:Array.isArray(x)?x:x.l);
+    const alvo=cur.open&&ids.includes(cur.open)?cur.open:(ids.find(id=>!(cur.vals[id]||{}).ok)||null);abertoAgora=alvo;
+    const grupoDe=id=>{for(const x of ordem){const g=typeof x==='string'?null:Array.isArray(x)?(ss?x:null):x.l;if(g&&g.includes(id))return g}return [id]};
+    const abre=grupoDe(alvo);
     const feitos=ids.filter(id=>(cur.vals[id]||{}).ok).length;
-    const corpo=ordem.map(x=>{if(typeof x==='string')return exItem(byId(x),f,t);if(Array.isArray(x))return ss?grp(x,0):x.map(id=>exItem(byId(id),f,t)).join('');return grp(x.l,1)}).join('');
+    const corpo=ordem.map(x=>{if(typeof x==='string')return exItem(byId(x),f,t,'',abre.includes(x));if(Array.isArray(x))return ss?grp(x,0):x.map(id=>exItem(byId(id),f,t,'',abre.includes(id))).join('');return grp(x.l,1)}).join('');
     return `<div class="tbar"><small>${cur.v==='k'?'Versão curta':'Treino completo'} · ${EX[t].sub}</small>
       <div class="row between"><h2>${EX[t].n}</h2><span><b id="el">${Math.max(0,Math.round((Date.now()-cur.start)/60000))}</b> min · <b>${feitos}/${ids.length}</b></span></div>
       <div class="pbar"><i style="width:${Math.round(feitos/ids.length*100)}%"></i></div></div>
-    <div class="row" style="margin-top:12px"><button id="sstog" class="${ss?'p':''}">${ss?'Bi-série ligada':'Bi-série desligada'}</button><small>${ss?'Toque para treino normal.':'Toque para juntar os exercícios pequenos em dupla.'}</small></div>
-    <details><summary>Som do descanso e tela</summary>
+    <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button id="sstog" class="${ss?'p':''}" style="flex:none">${ss?'Bi-série ligada':'Bi-série desligada'}</button><small>${ss?'Toque para voltar ao normal.':'Toque para juntar exercícios pequenos em dupla.'}</small></div>
+    <details><summary>Som, tela e dicas</summary>
       <label for="sommodo">Som do descanso</label>
       <select id="sommodo" data-som="1">
         <option value="mix"${!S.cfg.som||S.cfg.som==='mix'?' selected':''}>Bipe curto junto com a música (tela fica ligada)</option>
@@ -501,8 +520,9 @@ function vTreino(){
         <option value="bloq"${S.cfg.som==='bloq'?' selected':''}>Com a tela bloqueada (pausa a música)</option>
       </select>
       <div class="row" style="margin-top:8px"><button id="tsom">Testar o som (5 s)</button><button id="wl">Manter tela ligada</button></div>
+      <p class="meta" style="margin-top:10px">Aquecimento: 5 min de bike ou trote + 1 série leve do 1º exercício. Pesados: pare com 1 ou 2 repetições sobrando. Última série dos exercícios pequenos: até o limite. ${t==='2'?'A tri-série do Ritchson fica sempre junta.':''}</p>
     </details>
-    <p class="meta">Aquecimento: 5 min de bike ou trote + 1 série leve do 1º exercício. Pesados: pare com 1 ou 2 repetições sobrando. Última série dos exercícios pequenos: até o limite. ${t==='2'?'A tri-série do Ritchson fica sempre junta.':''}</p>
+
     ${corpo}
     ${fim()}`;
   }
@@ -694,7 +714,7 @@ const ro=new ResizeObserver(()=>chart());
 
 /* ---------- render ---------- */
 function render(){
-  hdr();
+  hdr();document.querySelector('header.top').classList.toggle('hide',tab==='treino');
   const vs={hoje:vHoje,treino:vTreino,plano:()=>vPlano()+'<div style="margin-top:34px"></div>'+vGuia(),prog:vProg,guia:vGuia};
   for(const k in vs){const el=$('v-'+k);el.classList.toggle('hide',k!==tab);if(k===tab)el.innerHTML=vs[k]()}
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab||(tab==='treino'&&b.dataset.v==='hoje')?'page':'false'));
@@ -706,7 +726,7 @@ const snap=()=>{try{localStorage.setItem(LS+'-draft',JSON.stringify({tab,cur}))}
 /* ---------- cronômetro ---------- */
 /* O apito vai DENTRO de um arquivo de áudio do tamanho exato do descanso: silêncio + bipes no fim.
    Áudio que já está tocando continua com a tela desligada, ao contrário de um timer comum. */
-let tEnd=0,tInt=null,audio=null,aUrl=null;
+let tEnd=0,tInt=null,audio=null,aUrl=null,abertoAgora=null;
 /* Modo padrão: bipes gerados pelo navegador (Web Audio). Não pegam o foco de áudio do celular,
    então a música de outro app continua tocando. Para isso a tela precisa ficar ligada. */
 let actx=null,agend=[];
@@ -786,7 +806,11 @@ document.addEventListener('click',e=>{
     if(x.ok&&!x.kg&&i>0&&v.sets[i-1]&&v.sets[i-1].kg){x.kg=v.sets[i-1].kg}
     const nS=document.querySelectorAll(`[data-set="${id}"]`).length;v.ok=v.sets.filter(y=>y&&y.ok).length>=nS;snap();
     if(x.ok&&b.dataset.pr!=='1')rest(descOf(id));
-    const y=scrollY;render();scrollTo(0,y);return}
+    if(v.ok&&cur.open===id)cur.open=null;
+    const antes=abertoAgora,y=scrollY;render();scrollTo(0,y);
+    if(v.ok&&abertoAgora&&abertoAgora!==antes){const el=$('ex-'+abertoAgora);el&&el.scrollIntoView({block:'start',behavior:'smooth'})}
+    return}
+  if(b.dataset.open&&cur){cur.open=b.dataset.open;snap();render();const el=$('ex-'+cur.open);el&&el.scrollIntoView({block:'start'});return}
   if(b.dataset.mais&&cur){const id=b.dataset.mais,v=cur.vals[id]=cur.vals[id]||{};v.n=document.querySelectorAll(`[data-set="${id}"]`).length+1;snap();const y=scrollY;render();scrollTo(0,y);return}
   if(b.dataset.menos&&cur){const id=b.dataset.menos,v=cur.vals[id]=cur.vals[id]||{};v.n=Math.max(1,document.querySelectorAll(`[data-set="${id}"]`).length-1);snap();const y=scrollY;render();scrollTo(0,y);return}
   if(b.id==='sstog'&&cur){cur.ss=!(cur.ss===true);snap();render();return}
