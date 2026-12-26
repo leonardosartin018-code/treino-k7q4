@@ -427,7 +427,11 @@ function vTreino(){
     const corpo=ORD[t][cur.v==='k'?'k':'c'].map(x=>{if(typeof x==='string')return exItem(byId(x),f,t);if(Array.isArray(x))return ss?grp(x,0):x.map(id=>exItem(byId(id),f,t)).join('');return grp(x.l,1)}).join('');
     const tog=true?`<div class="row" style="margin:10px 0"><button id="sstog">${ss?'Bi-série ligada · tocar para treino normal':'Treino normal · tocar para ligar bi-série'}</button></div>`:'';
     return `<div class="row" style="justify-content:space-between"><h2>${EX[t].n} · ${EX[t].sub}</h2></div>
-    <div class="alert ok"><b>Descanso com apito:</b> toque em 60 s, 90 s ou 2 min depois de cada série. Dá para bloquear o celular que ele apita no fim (bipes nos últimos 3 s). Volume de mídia ligado.
+    <div class="alert ok"><label for="sommodo" style="color:var(--ink);font-weight:700">Som do descanso</label>
+      <select id="sommodo" data-som="1">
+        <option value="mix"${S.cfg.som!=='bloq'?' selected':''}>Junto com a música, sem pausar (tela fica ligada)</option>
+        <option value="bloq"${S.cfg.som==='bloq'?' selected':''}>Com a tela bloqueada (pausa a música)</option>
+      </select>
       <div class="row" style="margin-top:8px"><button id="tsom">Testar o som (5 s)</button><button id="wl">Manter tela ligada</button></div></div>
     ${tog}
     <p class="meta">${cur.v==='k'?'Versão curta.':'Versão completa.'} ${ss?'Com bi-série: mesmo resultado em menos tempo. Barra, flexão, abdominal e os pesados continuam com série normal.':''} ${t==='2'?'A tri-série do Ritchson fica sempre junta: é o método dele.':''} Aquecimento: 5 min de bicicleta ou trote + 1 série leve do 1º exercício. Descanso entre séries: 90 s (2 min nos pesados). Pesados: pare com 1 ou 2 repetições sobrando. Última série de braço, ombro, panturrilha e máquina: até o limite.</p>
@@ -607,6 +611,20 @@ const snap=()=>{try{localStorage.setItem(LS+'-draft',JSON.stringify({tab,cur}))}
 /* O apito vai DENTRO de um arquivo de áudio do tamanho exato do descanso: silêncio + bipes no fim.
    Áudio que já está tocando continua com a tela desligada, ao contrário de um timer comum. */
 let tEnd=0,tInt=null,audio=null,aUrl=null;
+/* Modo padrão: bipes gerados pelo navegador (Web Audio). Não pegam o foco de áudio do celular,
+   então a música de outro app continua tocando. Para isso a tela precisa ficar ligada. */
+let actx=null,agend=[];
+function actxGet(){
+  if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}}
+  if(actx.state==='suspended')actx.resume();return actx;
+}
+function bipe(c,t,f,d,v){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);agend.push(o)}
+function pararSom(){agend.forEach(o=>{try{o.stop()}catch(e){}});agend=[];try{audio&&audio.pause()}catch(e){}}
+function bipesMix(sec){const c=actxGet();if(!c)return false;const t0=c.currentTime+.05;
+  if(sec>12)bipe(c,t0+sec-10,660,.15,.45);[3,2,1].forEach(k=>{if(sec>k)bipe(c,t0+sec-k,880,.12,.6)});bipe(c,t0+sec,1320,.6,.8);
+  if(!lock){const b=$('wl');if(b&&navigator.wakeLock)telaLigada(b)}return true}
 function wav(sec){
   const sr=8000,n=Math.round(sec*sr),buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
@@ -619,6 +637,8 @@ function wav(sec){
   return new Blob([buf],{type:'audio/wav'});
 }
 function tocar(sec){
+  pararSom();
+  if(S.cfg.som!=='bloq'&&bipesMix(sec))return;
   try{
     if(!audio){audio=new Audio();audio.setAttribute('playsinline','')}
     if(aUrl)URL.revokeObjectURL(aUrl);
@@ -630,7 +650,7 @@ function tocar(sec){
 function tick(){const s=Math.ceil((tEnd-Date.now())/1000);if(s<=0){$('tleft').textContent='0:00';clearInterval(tInt);tInt=null;try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}setTimeout(()=>$('timer').classList.add('hide'),2500);return}$('tleft').textContent=mmss(s)}
 function rest(sec){tEnd=Date.now()+sec*1000;$('tmsg').textContent='';tocar(sec);$('timer').classList.remove('hide');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
 $('t30').onclick=()=>{const left=Math.max(1,(tEnd-Date.now())/1000)+30;rest(left)};
-$('tstop').onclick=()=>{clearInterval(tInt);tInt=null;try{audio&&audio.pause()}catch(e){}$('timer').classList.add('hide')};
+$('tstop').onclick=()=>{clearInterval(tInt);tInt=null;pararSom();$('timer').classList.add('hide')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tInt)tick()});
 
 /* manter a tela ligada durante o treino (alternativa a deixar a tela apagar) */
@@ -680,6 +700,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.som){S.cfg.som=t.value;saveCfg();pararSom();return}
   if(t.dataset.desc){S.cfg.desc={...(S.cfg.desc||{}),[t.dataset.desc]:+t.value};saveCfg();const b=t.parentNode.querySelector('[data-rest]');if(b)b.dataset.rest=t.value;return}
   if(t.dataset.alt){S.cfg.alts={...S.cfg.alts,[t.dataset.alt]:+t.value};saveCfg();render();return}
   if(t.id==='c-taf'&&t.value){S.cfg.taf=t.value;saveCfg();render()}
