@@ -496,7 +496,8 @@ function vTreino(){
     <details><summary>Som do descanso e tela</summary>
       <label for="sommodo">Som do descanso</label>
       <select id="sommodo" data-som="1">
-        <option value="mix"${S.cfg.som!=='bloq'?' selected':''}>Junto com a música, sem pausar (tela fica ligada)</option>
+        <option value="mix"${!S.cfg.som||S.cfg.som==='mix'?' selected':''}>Bipe curto junto com a música (tela fica ligada)</option>
+        <option value="vib"${S.cfg.som==='vib'?' selected':''}>Só vibrar, sem som (tela fica ligada)</option>
         <option value="bloq"${S.cfg.som==='bloq'?' selected':''}>Com a tela bloqueada (pausa a música)</option>
       </select>
       <div class="row" style="margin-top:8px"><button id="tsom">Testar o som (5 s)</button><button id="wl">Manter tela ligada</button></div>
@@ -716,10 +717,25 @@ function actxGet(){
 function bipe(c,t,f,d,v){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);
   o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);agend.push(o)}
-function pararSom(){agend.forEach(o=>{try{o.stop()}catch(e){}});agend=[];try{audio&&audio.pause()}catch(e){}}
-function bipesMix(sec){const c=actxGet();if(!c)return false;const t0=c.currentTime+.05;
-  if(sec>12)bipe(c,t0+sec-10,660,.15,.45);[3,2,1].forEach(k=>{if(sec>k)bipe(c,t0+sec-k,880,.12,.6)});bipe(c,t0+sec,1320,.6,.8);
+function pararSom(){bipFeito={0:1,1:1,2:1,3:1,10:1};try{audio&&audio.pause()}catch(e){}}
+/* Bipes curtos (menos de 1 s), cada um tocado na hora: no Android, som curto só abaixa a música
+   por um instante em vez de pausar. Disparados pelo relógio do descanso (tick), com a tela ligada. */
+const clips={};
+function clip(hz,dur,amp){const sr=8000,n=Math.round(dur*sr),buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  const b=new Uint8Array(buf,44);for(let i=0;i<n;i++){const env=Math.min(1,i/80,(n-i)/160);b[i]=128+Math.round(amp*env*Math.sin(2*Math.PI*hz*i/sr))}
+  const a=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));a.setAttribute('playsinline','');a.preload='auto';return a}
+function prepClips(){if(clips.c)return;try{try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+  clips.a=clip(660,.15,60);clips.c=clip(880,.12,75);clips.f=clip(1320,.5,105)}catch(e){}}
+function tocaClip(k){const a=clips[k];if(!a)return;try{a.currentTime=0;const p=a.play();p&&p.catch(()=>{})}catch(e){}}
+let bipFeito={};
+function bipesMix(sec){prepClips();bipFeito={};
   if(!lock){const b=$('wl');if(b&&navigator.wakeLock)telaLigada(b)}return true}
+function bipTick(s){const m=S.cfg.som||'mix';if(m==='bloq')return;
+  const quer=s===10&&(tEnd-tIni)>12000?'a':s>=1&&s<=3?'c':s<=0?'f':null;if(!quer||bipFeito[s])return;bipFeito[s]=1;
+  if(m==='vib'){try{navigator.vibrate&&navigator.vibrate(s<=0?[400,120,400]:120)}catch(e){}return}
+  tocaClip(quer)}
 function wav(sec){
   const sr=8000,n=Math.round(sec*sr),buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
@@ -733,7 +749,7 @@ function wav(sec){
 }
 function tocar(sec){
   pararSom();
-  if(S.cfg.som!=='bloq'&&bipesMix(sec))return;
+  if(S.cfg.som!=='bloq'){bipesMix(sec);return}
   try{
     if(!audio){audio=new Audio();audio.setAttribute('playsinline','')}
     if(aUrl)URL.revokeObjectURL(aUrl);
@@ -742,8 +758,9 @@ function tocar(sec){
     if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Descanso '+mmss(sec),artist:'Braço de Herói'})}
   }catch(e){}
 }
-function tick(){const s=Math.ceil((tEnd-Date.now())/1000);if(s<=0){$('tleft').textContent='0:00';clearInterval(tInt);tInt=null;try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}setTimeout(()=>$('timer').classList.add('hide'),2500);return}$('tleft').textContent=mmss(s)}
-function rest(sec){tEnd=Date.now()+sec*1000;$('tmsg').textContent='';tocar(sec);$('timer').classList.remove('hide');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
+function tick(){const s=Math.ceil((tEnd-Date.now())/1000);bipTick(s);if(s<=0){$('tleft').textContent='0:00';clearInterval(tInt);tInt=null;try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}setTimeout(()=>$('timer').classList.add('hide'),2500);return}$('tleft').textContent=mmss(s)}
+let tIni=0;
+function rest(sec){tIni=Date.now();tEnd=Date.now()+sec*1000;$('tmsg').textContent='';tocar(sec);$('timer').classList.remove('hide');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
 $('t30').onclick=()=>{const left=Math.max(1,(tEnd-Date.now())/1000)+15;rest(left)};
 $('tm15').onclick=()=>{const left=(tEnd-Date.now())/1000-15;if(left<=1){$('tstop').onclick();return}rest(left)};
 setInterval(()=>{const el=$('el');if(el&&cur)el.textContent=Math.max(0,Math.round((Date.now()-cur.start)/60000))},20000);
